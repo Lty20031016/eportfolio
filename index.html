@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liu Tianyi | Engineering E-Portfolio</title>
+  <meta name="description" content="Liu Tianyi's engineering e-portfolio: about, co-op experience, projects, skills, resume, and contact information." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #02040a;
+      --bg2: #050816;
+      --ink: #f8fbff;
+      --soft: #aab7cd;
+      --muted: #718096;
+      --line: rgba(255,255,255,.14);
+      --glass: rgba(9, 15, 31, .66);
+      --glass2: rgba(14, 22, 44, .52);
+      --cyan: #22d3ee;
+      --blue: #38bdf8;
+      --violet: #8b5cf6;
+      --pink: #f472b6;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --max: 1180px;
+      --mx: 50vw;
+      --my: 50vh;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 16% 10%, rgba(34,211,238,.18), transparent 28%),
+        radial-gradient(circle at 76% 2%, rgba(244,114,182,.15), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(139,92,246,.16), transparent 34%),
+        linear-gradient(135deg, #02040a 0%, #06111d 42%, #070416 100%);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      opacity: .46;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at center, black, transparent 74%);
+      transform: perspective(700px) rotateX(63deg) translateY(-15%);
+      transform-origin: top;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(34,211,238,.16), transparent 18rem),
+        radial-gradient(circle at calc(var(--mx) + 20vw) calc(var(--my) + 10vh), rgba(244,114,182,.10), transparent 22rem);
+      pointer-events: none;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      mix-blend-mode: screen;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: -30%;
+      z-index: -5;
+      pointer-events: none;
+      background:
+        conic-gradient(from 120deg at 44% 47%, transparent 0 20%, rgba(34,211,238,.22) 27%, rgba(139,92,246,.16) 38%, transparent 52% 100%),
+        conic-gradient(from 250deg at 57% 48%, transparent 0 26%, rgba(244,114,182,.16) 31%, rgba(52,211,153,.12) 43%, transparent 58% 100%);
+      filter: blur(64px);
+      animation: auroraShift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraShift {
+      from { transform: rotate(-8deg) scale(1); }
+      to { transform: rotate(10deg) scale(1.08); }
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      background: rgba(2,4,10,.58);
+      backdrop-filter: blur(22px) saturate(145%);
+    }
+
+    .nav-inner {
+      width: min(var(--max), calc(100% - 40px));
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.18);
+      background: linear-gradient(135deg, rgba(34,211,238,.2), rgba(139,92,246,.22));
+      box-shadow: 0 0 34px rgba(34,211,238,.16), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+
+    .brand-mark span {
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 5px;
+      color: #b8c4d8;
+      font-size: .93rem;
+    }
+
+    .links a {
+      position: relative;
+      padding: 8px 11px;
+      border-radius: 999px;
+      overflow: hidden;
+      transition: color .2s ease, background .2s ease;
+    }
+
+    .links a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 5px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--pink), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .2s ease;
+    }
+
+    .links a:hover, .links a.active {
+      color: #fff;
+      background: rgba(255,255,255,.07);
+    }
+
+    .links a:hover::after, .links a.active::after { transform: scaleX(1); }
+
+    section {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 96px 0;
+      scroll-margin-top: 90px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(330px, .78fr);
+      align-items: center;
+      gap: 54px;
+      padding-top: 52px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: #cffafe;
+      background: linear-gradient(90deg, rgba(34,211,238,.13), rgba(139,92,246,.11));
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .chip i {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 24px var(--green);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.02; }
+
+    h1 {
+      position: relative;
+      margin: 24px 0 0;
+      font-size: clamp(4rem, 10vw, 8.7rem);
+      letter-spacing: -.09em;
+      font-weight: 950;
+    }
+
+    .hero-name {
+      display: block;
+      background: linear-gradient(120deg, #fff 0%, #dff7ff 16%, #67e8f9 34%, #c4b5fd 58%, #f9a8d4 84%, #fff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textFlow 8s linear infinite;
+      text-shadow: 0 0 32px rgba(34,211,238,.08);
+    }
+
+    @keyframes textFlow { to { background-position: 220% center; } }
+
+    .hero-title {
+      max-width: 790px;
+      margin: 26px 0 0;
+      color: #c7d2e8;
+      font-size: clamp(1.1rem, 2vw, 1.42rem);
+    }
+
+    .hero-title strong {
+      color: #fff;
+      font-weight: 850;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      position: relative;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 850;
+      letter-spacing: -.01em;
+      border: 1px solid rgba(255,255,255,.16);
+      overflow: hidden;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 0 28%, rgba(255,255,255,.28) 48%, transparent 68% 100%);
+      transform: translateX(-120%);
+      transition: transform .45s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,.3);
+      box-shadow: 0 18px 50px rgba(0,0,0,.34);
+    }
+
+    .btn:hover::before { transform: translateX(120%); }
+    .btn span { position: relative; z-index: 1; }
+
+    .btn-primary {
+      color: #041016;
+      background: linear-gradient(135deg, var(--cyan), #a78bfa 58%, var(--pink));
+      box-shadow: 0 20px 64px rgba(34,211,238,.18);
+    }
+
+    .btn-ghost {
+      color: #eef6ff;
+      background: rgba(255,255,255,.055);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 760px;
+      margin-top: 44px;
+    }
+
+    .micro-card {
+      position: relative;
+      min-height: 116px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.035));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+      overflow: hidden;
+    }
+
+    .micro-card::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      right: -42px;
+      bottom: -42px;
+      background: var(--glow, rgba(34,211,238,.18));
+      filter: blur(2px);
+    }
+
+    .micro-card b {
+      display: block;
+      font-size: 1.18rem;
+      letter-spacing: -.04em;
+    }
+
+    .micro-card small {
+      display: block;
+      margin-top: 8px;
+      color: var(--soft);
+      line-height: 1.45;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+
+    .portrait-shell {
+      position: relative;
+      width: min(430px, 100%);
+      transform: rotate(-3deg);
+      filter: drop-shadow(0 44px 90px rgba(0,0,0,.48));
+    }
+
+    .portrait-shell::before, .portrait-shell::after {
+      content: "";
+      position: absolute;
+      border-radius: 38px;
+      inset: -15px;
+      z-index: -1;
+      background: linear-gradient(135deg, var(--cyan), var(--violet), var(--pink));
+      filter: blur(18px);
+      opacity: .42;
+      animation: pulseGlow 4.6s ease-in-out infinite alternate;
+    }
+
+    .portrait-shell::after {
+      inset: 26px -28px -28px 42px;
+      opacity: .18;
+      filter: none;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.035);
+    }
+
+    @keyframes pulseGlow { to { opacity: .68; transform: scale(1.01); } }
+
+    .portrait-card {
+      position: relative;
+      padding: 14px;
+      border-radius: 38px;
+      background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.2);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+      overflow: hidden;
+    }
+
+    .portrait-card::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 90deg, transparent, rgba(34,211,238,.22), transparent, rgba(244,114,182,.2), transparent);
+      animation: spin 9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(1turn); } }
+
+    .portrait-inner {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: 30px;
+      aspect-ratio: 4 / 5;
+      background: #08111f;
+      border: 1px solid rgba(255,255,255,.16);
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.02);
+      filter: saturate(.96) contrast(1.02);
+    }
+
+    .scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -20%;
+      height: 18%;
+      background: linear-gradient(to bottom, transparent, rgba(34,211,238,.16), transparent);
+      mix-blend-mode: screen;
+      animation: scan 5s linear infinite;
+    }
+
+    @keyframes scan { to { top: 112%; } }
+
+    .id-panel {
+      position: absolute;
+      left: -46px;
+      bottom: 34px;
+      z-index: 3;
+      width: min(300px, 85%);
+      padding: 16px 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(2,4,10,.62);
+      backdrop-filter: blur(20px) saturate(150%);
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+
+    .id-panel b { display: block; font-size: 1.08rem; }
+    .id-panel span { display: block; color: var(--soft); font-size: .92rem; margin-top: 3px; }
+
+    .orbit-tag {
+      position: absolute;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(2,4,10,.58);
+      backdrop-filter: blur(16px);
+      color: #eaf8ff;
+      font-weight: 800;
+      font-size: .88rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,.32);
+      animation: floatY 4.8s ease-in-out infinite;
+    }
+
+    .orbit-tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+
+    .tag-1 { top: 86px; left: 5px; }
+    .tag-2 { top: 172px; right: -16px; animation-delay: .7s; }
+    .tag-3 { bottom: 132px; right: 20px; animation-delay: 1.2s; }
+    .tag-4 { bottom: 52px; left: 26px; animation-delay: 1.9s; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-13px); }
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .72fr 1fr;
+      align-items: end;
+      gap: 36px;
+      margin-bottom: 34px;
+    }
+
+    .kicker {
+      color: var(--cyan);
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      font-size: .8rem;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(2.35rem, 5vw, 5rem);
+      letter-spacing: -.07em;
+      margin: 0;
+    }
+
+    .section-copy {
+      color: var(--soft);
+      font-size: 1.04rem;
+      max-width: 620px;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr 1fr;
+      grid-auto-rows: minmax(190px, auto);
+      gap: 16px;
+    }
+
+    .glass-card {
+      position: relative;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.032));
+      box-shadow: 0 24px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--card-x, 50%) var(--card-y, 50%), rgba(34,211,238,.16), transparent 260px);
+      opacity: 0;
+      transition: opacity .2s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover::before { opacity: 1; }
+
+    .card-pad { padding: 28px; }
+
+    .about-main { grid-column: span 2; min-height: 300px; }
+    .about-terminal { min-height: 300px; }
+    .about-focus { min-height: 245px; }
+    .about-wide { grid-column: span 2; min-height: 245px; }
+
+    .big-paragraph {
+      margin: 0;
+      color: #d7e5f7;
+      font-size: clamp(1.2rem, 2vw, 1.72rem);
+      line-height: 1.48;
+      letter-spacing: -.035em;
+    }
+
+    .big-paragraph strong {
+      color: #fff;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .pill {
+      padding: 8px 11px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      color: #dbeafe;
+      font-weight: 750;
+      font-size: .9rem;
+    }
+
+    .terminal {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(145deg, rgba(2,6,23,.8), rgba(15,23,42,.44));
+    }
+
+    .terminal-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .terminal-top i {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--pink);
+      box-shadow: 18px 0 var(--amber), 36px 0 var(--green);
+    }
+
+    .terminal-body {
+      padding: 22px;
+      color: #c7f9ff;
+      font-size: .94rem;
+      line-height: 1.75;
+    }
+
+    .terminal-body span { color: var(--green); }
+    .terminal-body em { color: #f9a8d4; font-style: normal; }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .focus-item {
+      min-height: 92px;
+      padding: 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.045);
+    }
+
+    .focus-item b { display: block; }
+    .focus-item small { display: block; color: var(--soft); margin-top: 6px; line-height: 1.45; }
+
+    .metric-line {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      height: 100%;
+      align-items: stretch;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,.11);
+      background: radial-gradient(circle at 18% 12%, rgba(34,211,238,.18), transparent 42%), rgba(255,255,255,.04);
+      min-height: 190px;
+    }
+
+    .metric b {
+      font-size: clamp(2.5rem, 5vw, 4.6rem);
+      line-height: .9;
+      letter-spacing: -.07em;
+      background: linear-gradient(135deg, #fff, #67e8f9, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .metric span { color: var(--soft); font-weight: 700; }
+
+    .timeline-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .timeline-intro {
+      min-height: 500px;
+      padding: 34px;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34,211,238,.18), transparent 34%),
+        linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      overflow: hidden;
+      position: sticky;
+      top: 96px;
+      align-self: start;
+    }
+
+    .timeline-intro h3 {
+      font-size: clamp(2rem, 4vw, 4.3rem);
+      letter-spacing: -.07em;
+      margin-bottom: 20px;
+    }
+
+    .timeline-intro p { color: #c9d6ea; font-size: 1.06rem; }
+
+    .radar {
+      position: relative;
+      width: min(360px, 100%);
+      aspect-ratio: 1;
+      margin: 30px auto 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 0 22%, rgba(255,255,255,.08) 23% 24%, transparent 25% 47%, rgba(255,255,255,.08) 48% 49%, transparent 50% 72%, rgba(255,255,255,.08) 73% 74%, transparent 75%),
+        conic-gradient(from 0deg, rgba(34,211,238,.34), transparent 19%, transparent 100%);
+      border: 1px solid rgba(255,255,255,.16);
+      animation: radar 5.5s linear infinite;
+    }
+
+    .radar::after {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto 50%;
+      width: 44%;
+      height: 2px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      box-shadow: 0 0 26px var(--cyan);
+    }
+
+    @keyframes radar { to { transform: rotate(1turn); } }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .mission {
+      position: relative;
+      padding: 28px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.13);
+      background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.032));
+      box-shadow: 0 22px 70px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12);
+      overflow: hidden;
+      transform: translateX(var(--shift, 0));
+    }
+
+    .mission:nth-child(2) { --shift: -26px; }
+    .mission:nth-child(3) { --shift: 22px; }
+    .mission:nth-child(4) { --shift: -14px; }
+
+    .mission::before {
+      content: attr(data-step);
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 4.8rem;
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: -.08em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.12);
+    }
+
+    .mission h3 {
+      position: relative;
+      max-width: 420px;
+      font-size: 1.55rem;
+      letter-spacing: -.045em;
+      margin-bottom: 12px;
+    }
+
+    .mission p {
+      position: relative;
+      color: var(--soft);
+      margin-bottom: 0;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      position: relative;
+      min-height: 430px;
+      grid-column: span 6;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,.13);
+      background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.034));
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+      transition: transform .22s ease, border-color .22s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px) rotate(var(--tilt, 0deg));
+      border-color: rgba(255,255,255,.26);
+    }
+
+    .project-card.feature,
+    .project-card.tall { grid-column: span 4; }
+
+    .project-image {
+      height: 220px;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(34,211,238,.18), transparent 38%),
+        radial-gradient(circle at 80% 0%, rgba(244,114,182,.14), transparent 38%);
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+
+    .project-body { padding: 26px; }
+
+    .project-meta {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      color: #dbeafe;
+      font-size: .78rem;
+      font-weight: 850;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+
+    .project-body h3 {
+      font-size: 1.72rem;
+      letter-spacing: -.055em;
+      margin-bottom: 12px;
+    }
+
+    .project-body p { color: var(--soft); margin-bottom: 0; }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .skill-cloud,
+    .skill-block {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,.13);
+      background: linear-gradient(145deg, rgba(255,255,255,.078), rgba(255,255,255,.03));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 28px 90px rgba(0,0,0,.24);
+    }
+
+    .skill-cloud {
+      padding: 30px;
+      min-height: 100%;
+    }
+
+    .skill-cloud::before,
+    .skill-block::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      opacity: .62;
+      background:
+        radial-gradient(circle at 14% 10%, rgba(34,211,238,.22), transparent 30%),
+        radial-gradient(circle at 92% 82%, rgba(244,114,182,.17), transparent 34%);
+    }
+
+    .skill-cloud > *,
+    .skill-block > * { position: relative; z-index: 1; }
+
+    .skill-cloud h3,
+    .skill-block h3 {
+      font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+      letter-spacing: -.055em;
+      margin-bottom: 18px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .tool-card {
+      min-height: 142px;
+      padding: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(2,4,10,.42);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+      transition: transform .24s ease, border-color .24s ease, background .24s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34,211,238,.42);
+      background: rgba(34,211,238,.075);
+    }
+
+    .tool-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 15px;
+      color: #ecfeff;
+      font-weight: 950;
+      letter-spacing: -.04em;
+      background: linear-gradient(135deg, rgba(34,211,238,.28), rgba(139,92,246,.24));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 0 36px rgba(34,211,238,.14);
+    }
+
+    .tool-card b {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .tool-card small {
+      display: block;
+      color: var(--soft);
+      line-height: 1.5;
+    }
+
+    .skill-panel {
+      display: grid;
+      gap: 18px;
+    }
+
+    .skill-block { padding: 28px; }
+
+    .strength-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .strength-card {
+      padding: 15px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.045);
+    }
+
+    .strength-card b {
+      display: block;
+      margin-bottom: 5px;
+      color: #f8fbff;
+    }
+
+    .strength-card small {
+      color: var(--soft);
+      line-height: 1.48;
+    }
+
+    .workflow-list {
+      display: grid;
+      gap: 11px;
+      counter-reset: flow;
+    }
+
+    .workflow-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 13px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .workflow-item::before {
+      counter-increment: flow;
+      content: counter(flow, decimal-leading-zero);
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      font-weight: 950;
+      color: #dffbff;
+      background: rgba(34,211,238,.16);
+      border: 1px solid rgba(34,211,238,.25);
+    }
+
+    .workflow-item b { display: block; margin-bottom: 3px; }
+    .workflow-item small { color: var(--soft); line-height: 1.48; }
+
+    @media (max-width: 760px) {
+      .tool-grid,
+      .strength-grid { grid-template-columns: 1fr; }
+    }
+
+    .resume-card {
+      position: relative;
+      border-radius: 38px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.035));
+      box-shadow: 0 28px 90px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.12);
+      overflow: hidden;
+    }
+
+    .resume-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(34,211,238,.16), transparent 22%, transparent 78%, rgba(244,114,182,.15)),
+        radial-gradient(circle at 22% 12%, rgba(34,211,238,.14), transparent 34%);
+      pointer-events: none;
+    }
+
+    .resume-top {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .resume-top h3 {
+      font-size: clamp(2.2rem, 5vw, 5rem);
+      letter-spacing: -.075em;
+      margin: 0;
+    }
+
+    .resume-top p { color: var(--soft); margin: 12px 0 0; }
+
+    .resume-body {
+      position: relative;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 0;
+    }
+
+    .resume-side, .resume-main { padding: 34px 36px; }
+    .resume-side { border-right: 1px solid rgba(255,255,255,.1); background: rgba(2,4,10,.18); }
+
+    .resume-section + .resume-section { margin-top: 28px; }
+    .resume-section h4 {
+      color: var(--cyan);
+      font-size: .82rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .resume-section p, .resume-section li {
+      color: #cfdaec;
+      margin: 0;
+    }
+
+    .resume-section ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .resume-section li + li { margin-top: 8px; }
+
+    .mini-title {
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+    }
+
+    .contact-card {
+      min-height: 300px;
+      padding: 34px;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(244,114,182,.16), transparent 32%),
+        radial-gradient(circle at 10% 85%, rgba(34,211,238,.16), transparent 30%),
+        linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.032));
+      box-shadow: 0 24px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+
+    .contact-card h3 {
+      font-size: clamp(2.2rem, 5vw, 4.6rem);
+      letter-spacing: -.075em;
+      margin-bottom: 16px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .contact-list a, .contact-list div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.055);
+      color: #eaf4ff;
+      font-weight: 800;
+    }
+
+    .contact-list span { color: var(--soft); font-weight: 700; }
+
+    footer {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 30px 0 54px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px) scale(.985);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    [data-reveal].visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (max-width: 980px) {
+      .hero, .section-head, .timeline-wrap, .skills-layout, .contact-grid, .resume-body { grid-template-columns: 1fr; }
+      .hero { padding-top: 42px; }
+      .hero-visual { min-height: 540px; }
+      .hero-strip { grid-template-columns: 1fr; }
+      .bento { grid-template-columns: 1fr; }
+      .about-main, .about-wide { grid-column: auto; }
+      .metric-line { grid-template-columns: 1fr; }
+      .timeline-intro { position: relative; top: auto; min-height: auto; }
+      .mission { transform: none; }
+      .project-card, .project-card.feature, .project-card.tall { grid-column: span 12; }
+      .resume-side { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+      .links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      section { width: min(100% - 26px, var(--max)); padding: 70px 0; }
+      .nav-inner { width: min(100% - 26px, var(--max)); }
+      h1 { font-size: clamp(3.6rem, 17vw, 5rem); }
+      .hero { gap: 26px; min-height: auto; }
+      .hero-visual { min-height: 470px; }
+      .id-panel { left: 12px; bottom: 18px; }
+      .orbit-tag { display: none; }
+      .card-pad, .timeline-intro, .mission, .project-body, .skill-cloud, .skill-block, .contact-card, .resume-top, .resume-side, .resume-main { padding: 24px; }
+      .focus-grid, .resume-top { grid-template-columns: 1fr; }
+      .project-image { height: 180px; }
+      footer { width: min(100% - 26px, var(--max)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .001ms !important; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111827; }
+      body::before, body::after, .noise, .aurora, .nav, .hero, #about, #coop, #projects, #skills, #contact, footer, .btn { display: none !important; }
+      section { width: 100%; padding: 0; }
+      #resume { display: block !important; }
+      .resume-card { box-shadow: none; border: 0; background: #fff; color: #111827; }
+      .resume-card::before { display: none; }
+      .resume-top, .resume-side, .resume-main { padding: 18px; }
+      .resume-top p, .resume-section p, .resume-section li { color: #1f2937; }
+      .resume-section h4 { color: #0f766e; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="noise"></div>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Liu Tianyi Home">
+        <span class="brand-mark"><span>LT</span></span>
+        <span>Liu Tianyi</span>
+      </a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#coop">Co-op</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy" data-reveal>
+        <span class="chip"><i></i> Engineering E-Portfolio</span>
+        <h1><span class="hero-name">Liu Tianyi</span></h1>
+        <p class="hero-title"><strong>Fourth-year engineering student</strong> focused on intelligent control, embedded systems, and practical engineering work that turns ideas into reliable prototypes.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#resume"><span>View Resume</span></a>
+          <a class="btn btn-ghost" href="mailto:3295565488@qq.com"><span>Contact Me</span></a>
+        </div>
+        <div class="hero-strip">
+          <div class="micro-card" style="--glow: rgba(34,211,238,.2)"><b>Intelligent Car</b><small>Path recognition, control logic, hardware debugging, team optimization.</small></div>
+          <div class="micro-card" style="--glow: rgba(139,92,246,.2)"><b>EI Paper</b><small>Literature review, experiment design, data analysis, manuscript writing.</small></div>
+          <div class="micro-card" style="--glow: rgba(244,114,182,.2)"><b>Co-op Growth</b><small>Learning from engineering practice, teamwork, documentation, and improvement.</small></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal>
+        <span class="orbit-tag tag-1">Python</span>
+        <span class="orbit-tag tag-2">MATLAB</span>
+        <span class="orbit-tag tag-3">Embedded</span>
+        <span class="orbit-tag tag-4">Control</span>
+        <div class="portrait-shell">
+          <div class="portrait-card">
+            <div class="portrait-inner">
+              <img src="assets/profile.jpg" alt="Liu Tianyi profile photo" />
+              <span class="scanline"></span>
+            </div>
+          </div>
+          <div class="id-panel">
+            <b>Engineering Portfolio</b>
+            <span>Chongqing University · 2022–Present</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="kicker">About Me</div>
+          <h2>Building with code, circuits, and curiosity.</h2>
+        </div>
+        <p class="section-copy">This portfolio presents my academic background, co-op learning, project work, technical strengths, and future development as I prepare for engineering practice.</p>
+      </div>
+
+      <div class="bento">
+        <article class="glass-card about-main card-pad" data-reveal>
+          <p class="big-paragraph">I am a fourth-year engineering student interested in <strong>embedded systems, intelligent control, and real-world problem solving</strong>. I enjoy projects where software and hardware need to work together, because those projects require both careful logic and practical testing.</p>
+          <div class="pill-row">
+            <span class="pill">Responsible</span>
+            <span class="pill">Detail-oriented</span>
+            <span class="pill">Team-minded</span>
+            <span class="pill">Problem solver</span>
+          </div>
+        </article>
+
+        <article class="glass-card about-terminal terminal" data-reveal>
+          <div class="terminal-top"><i></i></div>
+          <div class="terminal-body">
+            <div><span>$</span> whoami</div>
+            <div>Liu Tianyi</div>
+            <br />
+            <div><span>$</span> focus --areas</div>
+            <div><em>embedded_systems</em> · <em>intelligent_control</em> · <em>engineering_practice</em></div>
+            <br />
+            <div><span>$</span> goal</div>
+            <div>Become an engineer who can design, test, communicate, and improve reliable solutions.</div>
+          </div>
+        </article>
+
+        <article class="glass-card about-focus card-pad" data-reveal>
+          <div class="kicker">Focus</div>
+          <h3>Learning by making.</h3>
+          <div class="focus-grid">
+            <div class="focus-item"><b>Control</b><small>Path tracking, feedback ideas, algorithm tuning.</small></div>
+            <div class="focus-item"><b>Hardware</b><small>Assembly, debugging, testing, signal awareness.</small></div>
+            <div class="focus-item"><b>Research</b><small>Reading, experiments, data analysis, writing.</small></div>
+            <div class="focus-item"><b>Teamwork</b><small>Communication, task division, responsible delivery.</small></div>
+          </div>
+        </article>
+
+        <article class="glass-card about-wide card-pad" data-reveal>
+          <div class="metric-line">
+            <div class="metric"><b>01</b><span>Second Prize in the Western China Division</span></div>
+            <div class="metric"><b>EI</b><span>One EI-indexed conference paper as sole author</span></div>
+            <div class="metric"><b>∞</b><span>Continuous improvement through practice and feedback</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="coop">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="kicker">Co-op Experience</div>
+          <h2>Practice became the feedback loop.</h2>
+        </div>
+        <p class="section-copy">Co-op and practice-based learning helped me connect classroom knowledge with engineering situations: requirements, constraints, communication, debugging, and documentation.</p>
+      </div>
+
+      <div class="timeline-wrap">
+        <aside class="timeline-intro" data-reveal>
+          <h3>From learning to doing.</h3>
+          <p>My co-op experience strengthened my understanding of how engineering work is completed in a real environment. It also helped me evaluate my strengths, identify areas for improvement, and think more clearly about future career direction.</p>
+          <div class="radar" aria-hidden="true"></div>
+        </aside>
+        <div class="timeline">
+          <article class="mission" data-step="01" data-reveal>
+            <h3>Understanding tasks and constraints</h3>
+            <p>I learned to clarify requirements before starting technical work, especially when a task involved multiple people, limited time, or practical hardware restrictions.</p>
+          </article>
+          <article class="mission" data-step="02" data-reveal>
+            <h3>Testing, debugging, and documenting</h3>
+            <p>I practiced recording problems, test conditions, and results clearly so that technical decisions could be reviewed and improved instead of relying only on memory.</p>
+          </article>
+          <article class="mission" data-step="03" data-reveal>
+            <h3>Communication inside a team</h3>
+            <p>I became more aware that good engineering work is not only about personal technical ability. Clear communication and responsible follow-up are also important.</p>
+          </article>
+          <article class="mission" data-step="04" data-reveal>
+            <h3>Future direction</h3>
+            <p>The experience encouraged me to keep developing both technical skills and professional habits, especially in embedded systems, intelligent control, and product-oriented engineering.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="kicker">Projects / Activities</div>
+          <h2>Selected work with real constraints.</h2>
+        </div>
+        <p class="section-copy">These projects show how I have practiced design, implementation, testing, analysis, and teamwork in academic and competition settings.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card feature" style="--tilt:-1.5deg" data-reveal>
+          <div class="project-image"><img src="assets/smart-car.svg" alt="Intelligent car project illustration" /></div>
+          <div class="project-body">
+            <div class="project-meta"><span class="tag">Competition</span><span class="tag">Control</span><span class="tag">Hardware</span></div>
+            <h3>National University Intelligent Car Competition</h3>
+            <p>Designed and implemented an intelligent car system with path recognition, speed control, and obstacle avoidance. I participated in hardware assembly, sensor debugging, algorithm optimization, and team-based testing. The project received Second Prize in the Western China Division.</p>
+          </div>
+        </article>
+
+        <article class="project-card tall" style="--tilt:1.5deg" data-reveal>
+          <div class="project-image"><img src="assets/research-paper.svg" alt="Research paper illustration" /></div>
+          <div class="project-body">
+            <div class="project-meta"><span class="tag">Research</span><span class="tag">Writing</span></div>
+            <h3>Academic Research & EI Conference Paper</h3>
+            <p>Conducted independent research related to intelligent control and embedded-system applications. Completed literature review, experiments, data analysis, and manuscript writing, resulting in one EI-indexed conference paper as sole author.</p>
+          </div>
+        </article>
+
+        <article class="project-card tall" style="--tilt:-1deg" data-reveal>
+          <div class="project-image"><img src="assets/embedded-lab.svg" alt="Embedded lab illustration" /></div>
+          <div class="project-body">
+            <div class="project-meta"><span class="tag">Embedded</span><span class="tag">Debugging</span></div>
+            <h3>Embedded System Practice</h3>
+            <p>Built practical experience with programming, hardware testing, and tool-based analysis. This work strengthened my ability to connect software logic with physical system behavior.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="kicker">Skills / Strengths</div>
+          <h2>A practical engineering toolkit.</h2>
+        </div>
+        <p class="section-copy">My strengths combine technical learning with habits that support reliable teamwork and continuous improvement.</p>
+      </div>
+
+      <div class="skills-layout">
+        <article class="skill-cloud" data-reveal>
+          <div class="kicker">Technical Toolkit</div>
+          <h3>Tools I use to turn ideas into working prototypes.</h3>
+          <div class="tool-grid">
+            <div class="tool-card"><span class="tool-mark">Py</span><b>Python</b><small>Data analysis, experiment records, and quick automation.</small></div>
+            <div class="tool-card"><span class="tool-mark">C++</span><b>C++ / Java</b><small>Programming fundamentals, logic design, and project implementation.</small></div>
+            <div class="tool-card"><span class="tool-mark">ML</span><b>MATLAB</b><small>Engineering calculation, simulation thinking, and result visualization.</small></div>
+            <div class="tool-card"><span class="tool-mark">HW</span><b>Hardware Debugging</b><small>Assembly, sensor testing, basic signal checking, and system tuning.</small></div>
+          </div>
+        </article>
+
+        <div class="skill-panel">
+          <article class="skill-block" data-reveal>
+            <h3>Professional Strengths</h3>
+            <div class="strength-grid">
+              <div class="strength-card"><b>Teamwork</b><small>Work with teammates, divide tasks, and follow shared goals.</small></div>
+              <div class="strength-card"><b>Communication</b><small>Explain progress, problems, and technical choices clearly.</small></div>
+              <div class="strength-card"><b>Problem-solving</b><small>Break down issues through testing, comparison, and iteration.</small></div>
+              <div class="strength-card"><b>Time management</b><small>Plan tasks and keep projects moving under deadlines.</small></div>
+            </div>
+          </article>
+
+          <article class="skill-block" data-reveal>
+            <h3>Engineering Workflow</h3>
+            <div class="workflow-list">
+              <div class="workflow-item"><span><b>Understand</b><small>Clarify requirements, limits, and expected results.</small></span></div>
+              <div class="workflow-item"><span><b>Build</b><small>Implement software and hardware with practical constraints in mind.</small></span></div>
+              <div class="workflow-item"><span><b>Test</b><small>Record conditions, compare results, and locate problems.</small></span></div>
+              <div class="workflow-item"><span><b>Improve</b><small>Optimize the design and summarize what should be changed next.</small></span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="kicker">Updated Resume</div>
+          <h2>Viewable resume.</h2>
+        </div>
+        <p class="section-copy">The resume is included directly on the website so it can be viewed without downloading a separate file.</p>
+      </div>
+
+      <article class="resume-card" data-reveal>
+        <div class="resume-top">
+          <div>
+            <h3>Liu Tianyi</h3>
+            <p>Engineering Student · Embedded Systems · Intelligent Control · Practical Problem Solving</p>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="window.print()"><span>Print / Save as PDF</span></button>
+        </div>
+        <div class="resume-body">
+          <aside class="resume-side">
+            <div class="resume-section">
+              <h4>Contact</h4>
+              <p>Email: 3295565488@qq.com</p>
+              <p>Phone: 17731401016</p>
+            </div>
+            <div class="resume-section">
+              <h4>Education</h4>
+              <p class="mini-title">Chongqing University</p>
+              <p>Engineering, 2022–Present</p>
+            </div>
+            <div class="resume-section">
+              <h4>Technical Skills</h4>
+              <ul>
+                <li>Python, Java, C++</li>
+                <li>MATLAB</li>
+                <li>Microsoft Office</li>
+                <li>Hardware debugging and basic system testing</li>
+              </ul>
+            </div>
+            <div class="resume-section">
+              <h4>Soft Skills</h4>
+              <ul>
+                <li>Teamwork and communication</li>
+                <li>Problem-solving</li>
+                <li>Time management</li>
+                <li>Responsible work attitude</li>
+              </ul>
+            </div>
+          </aside>
+          <div class="resume-main">
+            <div class="resume-section">
+              <h4>Profile</h4>
+              <p>I am a fourth-year engineering student interested in embedded systems, intelligent control, and real-world engineering practice. I aim to become a professional engineer who can solve practical problems and contribute to society through reliable technical work.</p>
+            </div>
+            <div class="resume-section">
+              <h4>Co-op Experience</h4>
+              <p class="mini-title">Engineering Practice and Professional Development</p>
+              <ul>
+                <li>Connected classroom knowledge with practical engineering work through co-op and practice-based learning.</li>
+                <li>Improved ability to communicate requirements, document test results, and reflect on career direction.</li>
+                <li>Developed stronger awareness of teamwork, cultural differences, responsibility, and professional issues in engineering.</li>
+              </ul>
+            </div>
+            <div class="resume-section">
+              <h4>Projects</h4>
+              <p class="mini-title">National University Intelligent Car Competition</p>
+              <ul>
+                <li>Designed and implemented an intelligent car system with path recognition, speed control, and obstacle avoidance.</li>
+                <li>Completed hardware assembly, sensor debugging, and algorithm optimization independently and in a team.</li>
+                <li>Awarded Second Prize in the Western China Division.</li>
+              </ul>
+              <br />
+              <p class="mini-title">Academic Research & EI Conference Paper</p>
+              <ul>
+                <li>Conducted independent research on intelligent control and embedded-system applications.</li>
+                <li>Completed literature review, experiments, data analysis, and manuscript writing independently.</li>
+                <li>Published one EI-indexed conference paper as the sole author.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="contact">
+      <div class="contact-grid">
+        <article class="contact-card" data-reveal>
+          <div class="kicker">Contact Information</div>
+          <h3>Let's connect.</h3>
+          <p class="section-copy">I am open to academic communication, project collaboration, and future co-op opportunities related to engineering practice, embedded systems, and intelligent control.</p>
+        </article>
+        <article class="contact-card" data-reveal>
+          <div class="contact-list">
+            <a href="mailto:3295565488@qq.com"><span>Email</span>3295565488@qq.com</a>
+            <div><span>Phone</span>17731401016</div>
+            <div><span>Location</span>Chongqing, China</div>
+            <div><span>Status</span>Engineering Student</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Liu Tianyi</span>
+    <span>Engineering E-Portfolio</span>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    window.addEventListener('pointermove', (event) => {
+      root.style.setProperty('--mx', `${event.clientX}px`);
+      root.style.setProperty('--my', `${event.clientY}px`);
+    }, { passive: true });
+
+    document.querySelectorAll('.glass-card, .project-card, .mission, .skill-block, .contact-card, .resume-card').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--card-x', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--card-y', `${event.clientY - rect.top}px`);
+      });
+    });
+
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          reveal.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .14 });
+
+    document.querySelectorAll('[data-reveal]').forEach((item) => reveal.observe(item));
+
+    const navLinks = [...document.querySelectorAll('.links a')];
+    const sections = navLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    const activeNav = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    sections.forEach((section) => activeNav.observe(section));
+  </script>
+</body>
+</html>
